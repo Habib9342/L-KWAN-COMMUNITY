@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>L'KWAN COMMUNITY</title>
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      font-family: 'Arial', sans-serif;
+      color:white;
+      overflow-x:hidden;
+      scroll-behavior:smooth;
+      transition: background 0.5s, color 0.5s;
+    }
+
+    body.light { background: #f0f0f0; color: #000B58; }
+    body.dark { 
+      background: linear-gradient(-45deg, #000B58, #120073, #2E1A7F, #1A0055);
+      background-size:400% 400%;
+      animation: gradientShift 20s ease infinite;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position:0% 50%; }
+      50% { background-position:100% 50%; }
+      100% { background-position:0% 50%; }
+    }
+
+    header { position:relative; width:100%; height:100vh; display:flex; justify-content:center; align-items:center; text-align:center; color:white; overflow:hidden; }
+    .hero-image { position:absolute; top:0; left:0; width:100%; height:100%; object-fit:cover; opacity:0.25; z-index:1; }
+    .hero-content { position:relative; z-index:2; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:0 20px; }
+
+    header img.logo { width:200px; margin-bottom:20px; border-radius:15px; box-shadow:0 0 20px rgba(114,137,218,0.5); opacity:0; transform:translateY(-50px); animation:fadeSlide 1s forwards 0.5s; }
+    h1 { font-size:3rem; margin-bottom:20px; opacity:0; transform:translateY(50px); animation:fadeSlide 1s forwards 1s; }
+    p { font-size:1.2rem; margin-bottom:40px; opacity:0; transform:translateY(50px); animation:fadeSlide 1s forwards 1.5s; }
+    a.button { background-color:#7289DA; color:white; padding:15px 30px; border-radius:10px; text-decoration:none; font-size:1.2rem; display:flex; align-items:center; gap:10px; opacity:0; transform:translateY(50px); animation:fadeSlide 1s forwards 2s; }
+    a.button:hover { background-color:#5b6eae; transform:scale(1.1); }
+
+    @keyframes fadeSlide { to { opacity:1; transform:translateY(0); } }
+
+    footer { text-align:center; padding:10px 0; font-size:0.9rem; color:rgba(255,255,255,0.7); }
+    section { padding:80px 20px; text-align:center; opacity:0; transform:translateY(50px); transition: all 1s ease; }
+    section h2 { font-size:2.5rem; margin-bottom:30px; }
+    .roles, .gallery, .news-container { display:flex; flex-wrap:wrap; justify-content:center; gap:20px; }
+    .role, .screenshot, .news-card { background: rgba(255,255,255,0.1); padding:20px; border-radius:15px; min-width:150px; transition: transform 0.3s, opacity 0.7s ease, box-shadow 0.3s; }
+    .role:hover, .screenshot:hover, .news-card:hover { transform: scale(1.05); box-shadow:0 0 15px rgba(114,137,218,0.7); }
+
+    .gallery img { width:200px; border-radius:10px; object-fit:cover; transition: transform 0.3s, box-shadow 0.3s; }
+    .gallery img:hover { transform: scale(1.05); box-shadow:0 0 15px rgba(114,137,218,0.7); }
+
+    .toggle-btn { position:absolute; top:20px; right:20px; background:rgba(255,255,255,0.2); border:none; color:white; padding:10px 15px; border-radius:50px; cursor:pointer; transition: all 0.3s; z-index:3; }
+    .toggle-btn:hover { background:rgba(255,255,255,0.5); }
+
+    .discord-icon { width:24px; height:24px; display:inline-block; background:url('https://upload.wikimedia.org/wikipedia/commons/9/98/Discord_logo.svg') no-repeat center/cover; animation: bounce 2s infinite; }
+    @keyframes bounce { 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(-5px); } }
+
+    .show { opacity:1; transform:translateY(0); }
+  </style>
+</head>
+<body class="dark">
+
+  <header>
+    <button class="toggle-btn" id="themeToggle">🌞</button>
+    <img src="https://media.discordapp.net/attachments/1429922815217238107/1431382155593908264/ABS2GSkovAxle2Rkv-OBE4HIlbXVLTyxLt3_IrWl_hQZXhFQ9ICYK2U3lZTphoqtIxuniwBKpCaPoF5-xA0zKpT-1fblhWM-Omm1ptXi0DhldKKcLjpni_mn1svRg0Z9D4BPW7fa2aCLln5gq3IUx7Bo5xP1oCrPQoiHilRgaYFVuhuhBSdOwws1024-rj.png?ex=69071943&is=6905c7c3&hm=da193348383a676800284b284d06eef6c5aa28ab759fb73784b3adec0ee78b3b&=&format=webp&quality=lossless&width=533&height=533" alt="Hero Image" class="hero-image">
+    
+    <div class="hero-content">
+      <img src="https://media.discordapp.net/attachments/1429922815217238107/1431382155593908264/ABS2GSkovAxle2Rkv-OBE4HIlbXVLTyxLt3_IrWl_hQZXhFQ9ICYK2U3lZTphoqtIxuniwBKpCaPoF5-xA0zKpT-1fblhWM-Omm1ptXi0DhldKKcLjpni_mn1svRg0Z9D4BPW7fa2aCLln5gq3IUx7Bo5xP1oCrPQoiHilRgaYFVuhuhBSdOwws1024-rj.png?ex=69071943&is=6905c7c3&hm=da193348383a676800284b284d06eef6c5aa28ab759fb73784b3adec0ee78b3b&=&format=webp&quality=lossless&width=533&height=533" alt="L'KWAN Community Logo" class="logo">
+      <h1>WELCOME to L'KWAN COMMUNITY</h1>
+      <p>Join our Discord server to chat, share and have fun with our community!</p>
+      <a class="button" href="https://discord.gg/C5RxZeZaSE" target="_blank"><span class="discord-icon"></span> Join Discord</a>
+    </div>
+  </header>
+
+  <section id="about">
+    <h2>About Our Community</h2>
+    <p>L'KWAN COMMUNITY is a fun and friendly place where gamers, creators, and friends gather to share experiences, chat, and enjoy events together. Everyone is welcome!</p>
+  </section>
+
+  <section id="roles">
+    <h2>Server Roles</h2>
+    <div class="roles">
+      <div class="role">Admin</div>
+      <div class="role">Moderator</div>
+      <div class="role">Member</div>
+      <div class="role">Newcomer</div>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <h2>Community Head</h2>
+    <div class="gallery">
+      <div class="screenshot"><img src="" alt="OPER4"></div>
+      <div class="screenshot"><img src="https://via.placeholder.com/200x120?text=Event+2" alt="DIEGO"></div>
+      <div class="screenshot"><img src="https://via.placeholder.com/200x120?text=Event+3" alt="HAMZA"></div>
+      <div class="screenshot"><img src="https://via.placeholder.com/200x120?text=Event+4" alt="WADII"></div>
+    </div>
+  </section>
+
+  <section id="news">
+    <h2>Latest Announcements</h2>
+    <div class="news-container">
+      <div class="news-card">
+        <h3>New Event Coming!</h3>
+        <p>Join us this weekend for a special gaming night with prizes and fun activities.</p>
+      </div>
+      <div class="news-card">
+        <h3>Server Update</h3>
+        <p>We’ve added new roles and channels to make your experience even better!</p>
+      </div>
+      <div class="news-card">
+        <h3>Community Spotlight</h3>
+        <p>Check out the amazing creations by our talented members this week!</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>© 2025 L'KWAN COMMUNITY</footer>
+
+  <script>
+    const toggleBtn = document.getElementById('themeToggle');
+    toggleBtn.addEventListener('click', ()=>{
+      document.body.classList.toggle('dark');
+      document.body.classList.toggle('light');
+      toggleBtn.textContent = document.body.classList.contains('dark') ? '🌞' : '🌙';
+    });
+
+    const faders = document.querySelectorAll('section');
+    const appearOnScroll = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          entry.target.classList.add('show');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold:0.3 });
+    faders.forEach(fader => appearOnScroll.observe(fader));
+  </script>
+</body>
+</html>
